@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siroun Lobo — E-Commerce & AI Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Fraunces:ital,wght@0,300;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a08;
+    --surface: #111110;
+    --border: #222220;
+    --accent1: #c8f060;
+    --accent2: #f0c060;
+    --accent3: #60c8f0;
+    --text: #e8e6e0;
+    --muted: #7a7870;
+    --card: #151513;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(10,10,8,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.5px;
+    color: var(--accent1);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+
+  .nav-links a:hover { color: var(--accent1); }
+
+  .nav-cta {
+    background: var(--accent1);
+    color: #0a0a08 !important;
+    padding: 8px 20px;
+    font-weight: 600 !important;
+    letter-spacing: 0.05em;
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--accent1);
+    transition: all 0.3s;
+  }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 61px;
+    left: 0;
+    right: 0;
+    background: rgba(10,10,8,0.98);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    z-index: 99;
+    padding: 20px 24px;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .mobile-menu.open { display: flex; }
+
+  .mobile-menu a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+
+  .mobile-menu a:last-child { border-bottom: none; }
+  .mobile-menu a:hover { color: var(--accent1); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 120px 48px 80px;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-circle {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,240,96,0.06) 0%, transparent 70%);
+    right: -100px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(200,240,96,0.1);
+    border: 1px solid rgba(200,240,96,0.3);
+    color: var(--accent1);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(42px, 5vw, 68px);
+    line-height: 1.0;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent1);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 440px;
+    margin-bottom: 36px;
+    line-height: 1.8;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--accent1);
+    color: #0a0a08;
+    padding: 14px 28px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(200,240,96,0.25);
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 14px 28px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--accent1);
+    color: var(--accent1);
+  }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 24px;
+    transition: border-color 0.2s;
+  }
+
+  .stat-card:hover { border-color: var(--accent1); }
+
+  .stat-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--accent1);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .platform-list {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .platform-tag {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+  }
+
+  .platform-list-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-right: 4px;
+    letter-spacing: 0.06em;
+  }
+
+  /* SECTION COMMON */
+  section {
+    padding: 100px 48px;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 60px;
+  }
+
+  .section-num {
+    font-size: 11px;
+    color: var(--accent1);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(28px, 3vw, 40px);
+    letter-spacing: -1px;
+  }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+  }
+
+  .service-card {
+    background: var(--bg);
+    padding: 40px 32px;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--accent1);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover { background: var(--card); }
+
+  .service-icon {
+    font-size: 28px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .service-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.3px;
+  }
+
+  .service-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* EXPERIENCE */
+  .exp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+    padding: 36px 0;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+
+  .exp-item:first-child { padding-top: 0; }
+
+  .exp-meta { color: var(--muted); }
+
+  .exp-period {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .exp-company {
+    font-size: 12px;
+    color: var(--accent1);
+    letter-spacing: 0.04em;
+  }
+
+  .exp-role {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: -0.3px;
+  }
+
+  .exp-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 560px;
+  }
+
+  .exp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .exp-tag {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    color: var(--muted);
+  }
+
+  /* SKILLS */
+  .skills-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+  }
+
+  .skills-group-title {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent1);
+    margin-bottom: 20px;
+  }
+
+  .skill-bar-item {
+    margin-bottom: 20px;
+  }
+
+  .skill-bar-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: var(--text);
+  }
+
+  .skill-bar-track {
+    height: 2px;
+    background: var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-bar-fill {
+    height: 100%;
+    background: var(--accent1);
+    width: 0;
+    transition: width 1.2s ease;
+  }
+
+  .certs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .cert-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s;
+  }
+
+  .cert-item:hover { border-color: rgba(200,240,96,0.3); }
+
+  .cert-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent1);
+    border-radius: 50%;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  .cert-name {
+    font-size: 13px;
+    font-weight: 400;
+    margin-bottom: 2px;
+  }
+
+  .cert-issuer {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .contact-intro {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.3;
+    margin-bottom: 28px;
+    color: var(--text);
+  }
+
+  .contact-intro strong {
+    font-style: normal;
+    font-weight: 500;
+    color: var(--accent1);
+  }
+
+  .contact-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 36px;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--accent1);
+    color: var(--accent1);
+  }
+
+  .contact-link-icon {
+    font-size: 20px;
+    width: 32px;
+  }
+
+  .contact-link-info { flex: 1; }
+  .contact-link-label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .contact-link-value { font-size: 14px; }
+
+  .contact-link-arrow {
+    color: var(--muted);
+    font-size: 18px;
+    transition: transform 0.2s;
+  }
+
+  .contact-link:hover .contact-link-arrow { transform: translateX(4px); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.hidden {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; gap: 40px; }
+    section { padding: 70px 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 8px; }
+    .skills-layout { grid-template-columns: 1fr; gap: 40px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SL/</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact" class="nav-cta">Let's Talk →</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services">Services</a>
+  <a href="#experience">Experience</a>
+  <a href="#skills">Skills</a>
+  <a href="#contact">Let's Talk →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" style="border-top:none; padding-top:120px;">
+  <div class="hero-bg-circle"></div>
+  <div class="hero-left">
+    <div class="hero-tag">He/Him · Open to Work</div>
+    <h1>E-Commerce<br><em>meets</em><br>AI Strategy.</h1>
+    <p class="hero-desc">
+      Hi, I'm Siroun Lobo — an E-Commerce Operations Specialist based in Mumbai. I help brands list smarter, rank higher, and sell more using AI-powered tools and catalog optimization.
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Work with Me →</a>
+      <a href="#experience" class="btn-ghost">View Experience</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-number">1yr+</div>
+        <div class="stat-label">E-Commerce Coordination</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">5+</div>
+        <div class="stat-label">Platforms Managed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">15+</div>
+        <div class="stat-label">Certifications Earned</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">AI</div>
+        <div class="stat-label">First Workflow Approach</div>
+      </div>
+    </div>
+    <div class="platform-list">
+      <span class="platform-list-label">Platforms →</span>
+      <span class="platform-tag">Shopify</span>
+      <span class="platform-tag">Shopline</span>
+      <span class="platform-tag">Meesho</span>
+      <span class="platform-tag">Flipkart</span>
+      <span class="platform-tag">Amazon</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header reveal">
+    <span class="section-num">01 /</span>
+    <h2 class="section-title">What I Do</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="service-icon">⚡</span>
+      <div class="service-title">AI-Powered Product Listings</div>
+      <p class="service-desc">SEO-optimized titles, bullets, and descriptions generated at scale using AI tools — structured for conversion and platform compliance.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🖼</span>
+      <div class="service-title">AI Product Photography</div>
+      <p class="service-desc">Creating high-quality product visuals and lifestyle images using generative AI tools like Whisk — no studio required.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🔧</span>
+      <div class="service-title">Browser Extension Dev</div>
+      <p class="service-desc">Custom Chrome extensions to automate repetitive e-commerce tasks — from Shopline autofill tools to product image extractors.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">📈</span>
+      <div class="service-title">Performance Marketing</div>
+      <p class="service-desc">Google Ads, Meta Ads, Amazon Sponsored — campaign setup, audience targeting, and ad copy for e-commerce growth.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">✉️</span>
+      <div class="service-title">Email Marketing</div>
+      <p class="service-desc">Campaign design, copywriting, automation sequences, and template creation for e-commerce brands and D2C stores.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🔍</span>
+      <div class="service-title">SEO & Catalog Optimization</div>
+      <p class="service-desc">On-page SEO, keyword strategy, and full catalog audits to improve organic visibility across marketplaces and DTC sites.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header reveal">
+    <span class="section-num">02 /</span>
+    <h2 class="section-title">Experience</h2>
+  </div>
+  <div class="exp-list">
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-period">Jan 2025 — Present</div>
+        <div class="exp-company">Global eBrand</div>
+      </div>
+      <div>
+        <div class="exp-role">Ecommerce Coordinator</div>
+        <p class="exp-desc">Full-time remote role managing product catalog operations, AI-assisted copywriting, listing optimization, and workflow automation for a Canada-based e-commerce brand.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Shopify</span>
+          <span class="exp-tag">Shopline</span>
+          <span class="exp-tag">AI Copywriting</span>
+          <span class="exp-tag">SEO</span>
+          <span class="exp-tag">Chrome Extensions</span>
+        </div>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-period">Nov 2023 — Dec 2023</div>
+        <div class="exp-company">Cricket Direct · London</div>
+      </div>
+      <div>
+        <div class="exp-role">Purchase Executive (Internship)</div>
+        <p class="exp-desc">Handled B2B procurement, pricing analysis, and order fulfillment for leading sports brands including Gray-Nicolls, Kookaburra, Adidas, and Puma.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Shopify Plus</span>
+          <span class="exp-tag">SEO Audits</span>
+          <span class="exp-tag">Procurement</span>
+          <span class="exp-tag">B2B</span>
+        </div>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-period">Jun 2023 — Aug 2023</div>
+        <div class="exp-company">Grywan Moro & Co</div>
+      </div>
+      <div>
+        <div class="exp-role">Tax Consultant</div>
+        <p class="exp-desc">Conducted tax research, prepared returns with 100% accuracy, reduced client liabilities by up to 30% annually, and maintained a 95% client retention rate through personalized advisory.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Tax Compliance</span>
+          <span class="exp-tag">Tax Preparation</span>
+          <span class="exp-tag">Client Advisory</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS & CERTIFICATIONS -->
+<section id="skills">
+  <div class="section-header reveal">
+    <span class="section-num">03 /</span>
+    <h2 class="section-title">Skills & Certs</h2>
+  </div>
+  <div class="skills-layout">
+    <div>
+      <div class="skills-group-title reveal">Core Competencies</div>
+      <div class="skill-bar-item reveal">
+        <div class="skill-bar-label"><span>AI-Powered Listings & Copywriting</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="92"></div></div>
+      </div>
+      <div class="skill-bar-item reveal">
+        <div class="skill-bar-label"><span>SEO & Marketplace Optimization</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div>
+      </div>
+      <div class="skill-bar-item reveal">
+        <div class="skill-bar-label"><span>E-Commerce Platform Management</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+      </div>
+      <div class="skill-bar-item reveal">
+        <div class="skill-bar-label"><span>Performance Marketing (Google/Meta)</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="78"></div></div>
+      </div>
+      <div class="skill-bar-item reveal">
+        <div class="skill-bar-label"><span>Browser Extension Development</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="72"></div></div>
+      </div>
+      <div class="skill-bar-item reveal">
+        <div class="skill-bar-label"><span>Email Marketing & Automation</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="skills-group-title reveal">Certifications</div>
+      <div class="certs-list">
+        <div class="cert-item reveal">
+          <div class="cert-dot"></div>
+          <div>
+            <div class="cert-name">Amazon Ads Foundations Certification</div>
+            <div class="cert-issuer">Amazon · Feb 2025 – Feb 2027</div>
+          </div>
+        </div>
+        <div class="cert-item reveal">
+          <div class="cert-dot"></div>
+          <div>
+            <div class="cert-name">AI in Digital Marketing Masterclass</div>
+            <div class="cert-issuer">IIDE – The Digital School</div>
+          </div>
+        </div>
+        <div class="cert-item reveal">
+          <div class="cert-dot"></div>
+          <div>
+            <div class="cert-name">PPC & Increased Conversions</div>
+            <div class="cert-issuer">Semrush · Sep 2025 – Sep 2026</div>
+          </div>
+        </div>
+        <div class="cert-item reveal">
+          <div class="cert-dot"></div>
+          <div>
+            <div class="cert-name">Google Fundamentals of Digital Marketing</div>
+            <div class="cert-issuer">Google Digital Garage · Jun 2024</div>
+          </div>
+        </div>
+        <div class="cert-item reveal">
+          <div class="cert-dot"></div>
+          <div>
+            <div class="cert-name">Inbound Marketing</div>
+            <div class="cert-issuer">HubSpot Academy · Jun 2024 – Jul 2026</div>
+          </div>
+        </div>
+        <div class="cert-item reveal">
+          <div class="cert-dot"></div>
+          <div>
+            <div class="cert-name">Social Media Marketing</div>
+            <div class="cert-issuer">HubSpot Academy · Jun 2024 – Jul 2026</div>
+          </div>
+        </div>
+        <div class="cert-item reveal">
+          <div class="cert-dot"></div>
+          <div>
+            <div class="cert-name">Tutedude Digital Marketing Course</div>
+            <div class="cert-issuer">Tutedude · ID: TD-SIRO-DM-2040</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="reveal">
+      <p class="contact-intro">Let's build something <strong>smarter</strong> together.</p>
+      <p class="contact-desc">Open to e-commerce coordinator roles, freelance product listing projects, Shopify catalog work, and AI-powered marketing collaborations. Based in Mumbai — available remotely worldwide.</p>
+      <a href="mailto:sirounlobo@email.com" class="btn-primary">Send a Message →</a>
+    </div>
+    <div class="contact-links reveal">
+      <a href="https://linkedin.com/in/siroun-lobo" target="_blank" class="contact-link">
+        <span class="contact-link-icon">💼</span>
+        <div class="contact-link-info">
+          <div class="contact-link-label">LinkedIn</div>
+          <div class="contact-link-value">linkedin.com/in/siroun-lobo</div>
+        </div>
+        <span class="contact-link-arrow">→</span>
+      </a>
+      <div class="contact-link">
+        <span class="contact-link-icon">📍</span>
+        <div class="contact-link-info">
+          <div class="contact-link-label">Location</div>
+          <div class="contact-link-value">Mumbai (Vasai-Virar), Maharashtra</div>
+        </div>
+      </div>
+      <div class="contact-link">
+        <span class="contact-link-icon">🌐</span>
+        <div class="contact-link-info">
+          <div class="contact-link-label">Availability</div>
+          <div class="contact-link-value">Remote Worldwide · Full-time or Freelance</div>
+        </div>
+      </div>
+      <div class="contact-link">
+        <span class="contact-link-icon">🎓</span>
+        <div class="contact-link-info">
+          <div class="contact-link-label">Education</div>
+          <div class="contact-link-value">B.M.S Marketing · University of Mumbai</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 Siroun Lobo</span>
+  <span>E-Commerce Operations Specialist · Mumbai, India</span>
+  <span>Built with AI ⚡</span>
+</footer>
+
+<script>
+  // SMOOTH SCROLL for all anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = 70;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+        // Close mobile menu if open
+        document.getElementById('mobileMenu').classList.remove('open');
+      }
+    });
+  });
+
+  // HAMBURGER TOGGLE
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+
+  // SCROLL REVEAL - only hide elements below the fold
+  const reveals = document.querySelectorAll('.reveal');
+  reveals.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top > window.innerHeight) {
+      el.classList.add('hidden');
+    }
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.remove('hidden');
+          entry.target.classList.add('visible');
+        }, i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // SKILL BARS
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.skill-bar-fill').forEach(fill => {
+          fill.style.width = fill.dataset.width + '%';
+        });
+        barObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  const skillsSection = document.getElementById('skills');
+  if (skillsSection) barObserver.observe(skillsSection);
+</script>
+</body>
+</html>
